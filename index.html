@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Box move</title>
+        <style>
+            body {
+                font-family: Arial;
+                text-align: center;
+                margin-top: 20px;
+            }
+            button {
+                margin: 5px;
+                padding: 10px;
+                font-size: 20px;
+            }
+        </style>
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <p>Use Arrow Keys to move the player.</p>
+        <p>Push boxes to the flowers.</p>
+        <button onclick="resetGame()">Reset</button>
+        <br />
+        <canvas id="game" width="300" height="300"></canvas>
+
+        <div id="controls" style="text-align: center; margin-top: 10px">
+            <button id="upBtn">⬆️</button><br />
+            <button id="leftBtn">⬅️</button>
+            <button id="downBtn">⬇️</button>
+            <button id="rightBtn">➡️</button>
+        </div>
+    </body>
+</html>
