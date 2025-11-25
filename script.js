@@ -45,27 +45,67 @@ function tile(v) {
 "+"--You standing on a goal square.
 */
 
-// let levelDesign = [
-//   "    ####",
-//   "### #  #",
-//   "#.###$ #",
-//   "# $  $ #",
-//   "# ..$ .#",
-//   "#  #+$ #",
-//   "####  ##",
-//   "   ####",
-// ];
-
-let levelDesign = [
-  "########",
-  "#   @  #",
-  "# $    #",
-  "#    $##",
-  "###    #",
-  "# .   .#",
-  "#      #",
-  "########",
+let levelCollection = [
+  [
+    "########",
+    "#   @  #",
+    "# $    #",
+    "#    $##",
+    "###    #",
+    "# .   .#",
+    "#      #",
+    "########",
+  ],
+  [
+    "    ####",
+    "### #  #",
+    "#.###$ #",
+    "# $  $ #",
+    "# ..$ .#",
+    "#  #+$ #",
+    "####  ##",
+    "   ####",
+  ],
+  [
+    "#######",
+    "#  #  #",
+    "#  # .##",
+    "#  $$  #",
+    "##$* * #",
+    "#  @# ##",
+    "# ..  #",
+    "#######",
+  ],
+  [
+    "########",
+    "#.  #  #",
+    "# #$   #",
+    "#.$@*#.#",
+    "# #$$  #",
+    "# #   ##",
+    "#   .##",
+    "######",
+  ],
+  [
+    "#######",
+    "#  #@ ####",
+    "#  $$$   #",
+    "#     .$ #",
+    "#  ### *##",
+    "#### # ..#",
+    "     ##. #",
+    "      ####",
+  ],
 ];
+
+let currentLevelIdx = 0;
+const savedLevel = localStorage.getItem("level");
+if (savedLevel) {
+  currentLevelIdx = parseInt(savedLevel) - 1;
+}
+document.getElementById("levelHeading").textContent =
+  `Level ${currentLevelIdx + 1}`;
+let levelDesign = levelCollection[currentLevelIdx];
 
 function parseLevelDesign(ld) {
   return ld.map((row) =>
@@ -196,15 +236,35 @@ function move(dx, dy) {
   draw();
 
   if (checkWin()) {
-    setTimeout(() => alert("You win!"), 50);
+    setTimeout(() => moveNextLevel(), 50);
   }
 }
 
 function resetGame() {
+  document.getElementById("levelHeading").textContent =
+    `Level ${currentLevelIdx + 1}`;
+
   level = parseLevelDesign(levelDesign);
-  playerX = level.findIndex((row) => row.some((cell) => cell.isPlayer));
-  playerY = level[playerY].findIndex((cell) => cell.isPlayer);
+  playerY = level.findIndex((row) => row.some((cell) => cell.isPlayer));
+  playerX = level[playerY].findIndex((cell) => cell.isPlayer);
   draw();
+}
+
+function moveNextLevel() {
+  const currentLevel = currentLevelIdx + 1;
+
+  alert("Level " + currentLevel + " completed!");
+
+  if (levelCollection.length <= currentLevelIdx) {
+    alert("Finished all levels!");
+    return;
+  }
+
+  localStorage.setItem("level", (currentLevel + 1).toString());
+
+  currentLevelIdx++;
+  levelDesign = levelCollection[currentLevelIdx];
+  resetGame();
 }
 
 document.addEventListener("keydown", (e) => {
